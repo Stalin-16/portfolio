@@ -4,8 +4,20 @@ const NAV_LINKS = ["About", "Skills", "Experience", "Projects"];
 
 const SKILLS = {
   Languages: ["Java", "JavaScript"],
-  Backend: ["Spring Boot", "Spring Security", "Spring Cloud", "Spring Batch", "JPA/Hibernate"],
-  Architecture: ["Microservices", "REST APIs", "Event-Driven Systems", "API Gateway", "Circuit Breaker"],
+  Backend: [
+    "Spring Boot",
+    "Spring Security",
+    "Spring Cloud",
+    "Spring Batch",
+    "JPA/Hibernate",
+  ],
+  Architecture: [
+    "Microservices",
+    "REST APIs",
+    "Event-Driven Systems",
+    "API Gateway",
+    "Circuit Breaker",
+  ],
   Messaging: ["Apache Kafka", "Consumer Groups", "Partition Strategy"],
   Databases: ["PostgreSQL", "MySQL", "Redis"],
   Security: ["JWT Auth", "OAuth2", "RBAC", "Audit Logging"],
@@ -82,9 +94,12 @@ function useInView(threshold = 0.15) {
   useEffect(() => {
     const obs = new IntersectionObserver(
       ([e]) => {
-        if (e.isIntersecting) { setVisible(true); obs.disconnect(); }
+        if (e.isIntersecting) {
+          setVisible(true);
+          obs.disconnect();
+        }
       },
-      { threshold }
+      { threshold },
     );
     if (ref.current) obs.observe(ref.current);
     return () => obs.disconnect();
@@ -272,15 +287,19 @@ export default function Portfolio() {
   }, []);
 
   useEffect(() => {
-    const sections = NAV_LINKS.map((n) => document.getElementById(n.toLowerCase()));
+    const sections = NAV_LINKS.map((n) =>
+      document.getElementById(n.toLowerCase()),
+    );
     const obs = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => {
           if (e.isIntersecting)
-            setActiveNav(e.target.id.charAt(0).toUpperCase() + e.target.id.slice(1));
+            setActiveNav(
+              e.target.id.charAt(0).toUpperCase() + e.target.id.slice(1),
+            );
         });
       },
-      { threshold: 0.4 }
+      { threshold: 0.4 },
     );
     sections.forEach((s) => s && obs.observe(s));
     return () => obs.disconnect();
@@ -293,7 +312,9 @@ export default function Portfolio() {
   };
 
   const scrollTo = (id) => {
-    document.getElementById(id.toLowerCase())?.scrollIntoView({ behavior: "smooth" });
+    document
+      .getElementById(id.toLowerCase())
+      ?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
@@ -346,12 +367,12 @@ export default function Portfolio() {
         .project-card {
           background: ${theme.projectCardBg}; border: 1px solid ${theme.projectCardBorder};
           border-radius: 16px; overflow: hidden; transition: all 0.3s;
-          box-shadow: ${isDark ? 'none' : '0 1px 4px rgba(0,0,0,0.06)'};
+          box-shadow: ${isDark ? "none" : "0 1px 4px rgba(0,0,0,0.06)"};
         }
         .project-card:hover {
           background: ${theme.projectCardHoverBg};
           border-color: rgba(96,165,250,0.25); transform: translateY(-4px);
-          box-shadow: ${isDark ? '0 20px 60px rgba(0,0,0,0.4)' : '0 12px 40px rgba(0,0,0,0.12)'};
+          box-shadow: ${isDark ? "0 20px 60px rgba(0,0,0,0.4)" : "0 12px 40px rgba(0,0,0,0.12)"};
         }
 
         .stack-tag {
@@ -365,12 +386,12 @@ export default function Portfolio() {
           background: ${theme.expCardBg}; border: 1px solid ${theme.expCardBorder};
           border-radius: 12px; padding: 24px 28px; transition: all 0.3s;
           position: relative; overflow: hidden;
-          box-shadow: ${isDark ? 'none' : '0 1px 4px rgba(0,0,0,0.05)'};
+          box-shadow: ${isDark ? "none" : "0 1px 4px rgba(0,0,0,0.05)"};
         }
         .exp-card:hover { background: ${theme.expCardHoverBg}; border-color: rgba(96,165,250,0.2); }
         .exp-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; border-radius: 3px 0 0 3px; }
         .exp-card.current::before { background: linear-gradient(180deg, #3B82F6, #06B6D4); }
-        .exp-card.past::before { background: ${isDark ? 'rgba(100,116,139,0.4)' : 'rgba(148,163,184,0.5)'}; }
+        .exp-card.past::before { background: ${isDark ? "rgba(100,116,139,0.4)" : "rgba(148,163,184,0.5)"}; }
 
         .contact-btn {
           display: inline-flex; align-items: center; gap: 8px;
@@ -497,7 +518,11 @@ export default function Portfolio() {
       {/* NAV */}
       <nav
         style={{
-          position: "fixed", top: 0, left: 0, right: 0, zIndex: 100,
+          position: "fixed",
+          top: 0,
+          left: 0,
+          right: 0,
+          zIndex: 100,
           background: scrolled ? theme.navBg : "transparent",
           backdropFilter: scrolled ? "blur(12px)" : "none",
           borderBottom: scrolled ? `1px solid ${theme.border}` : "none",
@@ -507,25 +532,52 @@ export default function Portfolio() {
       >
         <div
           style={{
-            maxWidth: 1300, margin: "0 auto",
-            display: "flex", alignItems: "center", justifyContent: "space-between",
-            height: "clamp(50px, 10vw, 60px)", gap: "clamp(8px, 2vw, 16px)",
+            maxWidth: 1300,
+            margin: "0 auto",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            height: "clamp(50px, 10vw, 60px)",
+            gap: "clamp(8px, 2vw, 16px)",
           }}
         >
-          <div style={{ display: "flex", gap: "clamp(2px, 1vw, 6px)", flexWrap: "wrap" }}>
+          <div
+            style={{
+              display: "flex",
+              gap: "clamp(2px, 1vw, 6px)",
+              flexWrap: "wrap",
+            }}
+          >
             {NAV_LINKS.map((l) => (
-              <button key={l} className={`nav-link ${activeNav === l ? "active" : ""}`} onClick={() => scrollTo(l)}>
+              <button
+                key={l}
+                className={`nav-link ${activeNav === l ? "active" : ""}`}
+                onClick={() => scrollTo(l)}
+              >
                 {l}
               </button>
             ))}
           </div>
-          <div style={{ display: "flex", gap: "clamp(6px, 2vw, 12px)", alignItems: "center" }}>
-            <button className="theme-toggle" onClick={() => setIsDark(!isDark)} title={isDark ? "Light mode" : "Dark mode"}>
+          <div
+            style={{
+              display: "flex",
+              gap: "clamp(6px, 2vw, 12px)",
+              alignItems: "center",
+            }}
+          >
+            <button
+              className="theme-toggle"
+              onClick={() => setIsDark(!isDark)}
+              title={isDark ? "Light mode" : "Dark mode"}
+            >
               {isDark ? "☀️" : "🌙"}
             </button>
             <button
               className="contact-btn primary"
-              style={{ padding: "clamp(8px,1vw,12px) clamp(14px,2.5vw,22px)", fontSize: "clamp(11px,1.8vw,13px)" }}
+              style={{
+                padding: "clamp(8px,1vw,12px) clamp(14px,2.5vw,22px)",
+                fontSize: "clamp(11px,1.8vw,13px)",
+              }}
               onClick={copyEmail}
             >
               {copiedEmail ? "✓ Copied!" : "Hire Me"}
@@ -538,13 +590,35 @@ export default function Portfolio() {
       <section
         id="about"
         style={{
-          minHeight: "100vh", display: "flex", alignItems: "center", position: "relative",
-          padding: "clamp(80px,10vw,100px) clamp(16px,4vw,24px) clamp(40px,8vw,60px)",
+          minHeight: "100vh",
+          display: "flex",
+          alignItems: "center",
+          position: "relative",
+          padding:
+            "clamp(80px,10vw,100px) clamp(16px,4vw,24px) clamp(40px,8vw,60px)",
         }}
       >
         <div className="grid-bg" />
-        <div className="glow-orb" style={{ width: 500, height: 500, background: theme.glow1, top: -100, right: -100 }} />
-        <div className="glow-orb" style={{ width: 300, height: 300, background: theme.glow2, bottom: 0, left: 100 }} />
+        <div
+          className="glow-orb"
+          style={{
+            width: 500,
+            height: 500,
+            background: theme.glow1,
+            top: -100,
+            right: -100,
+          }}
+        />
+        <div
+          className="glow-orb"
+          style={{
+            width: 300,
+            height: 300,
+            background: theme.glow2,
+            bottom: 0,
+            left: 100,
+          }}
+        />
 
         <div style={{ maxWidth: 1300, margin: "0 auto", width: "100%" }}>
           <div className="hero-grid">
@@ -559,8 +633,11 @@ export default function Portfolio() {
                 className="hero-anim-2"
                 style={{
                   fontSize: "clamp(40px, 7vw, 80px)",
-                  fontWeight: 600, lineHeight: 1.05, marginTop: 20,
-                  color: theme.textHeading, letterSpacing: "-0.02em",
+                  fontWeight: 600,
+                  lineHeight: 1.05,
+                  marginTop: 20,
+                  color: theme.textHeading,
+                  letterSpacing: "-0.02em",
                 }}
               >
                 Stalin
@@ -570,20 +647,41 @@ export default function Portfolio() {
 
               <p
                 className="hero-anim-3"
-                style={{ fontSize: "clamp(15px, 2vw, 20px)", color: theme.textLight, marginTop: 16, fontWeight: 400, lineHeight: 1.5 }}
+                style={{
+                  fontSize: "clamp(15px, 2vw, 20px)",
+                  color: theme.textLight,
+                  marginTop: 16,
+                  fontWeight: 400,
+                  lineHeight: 1.5,
+                }}
               >
                 Backend Engineer · Java & Spring Boot · Microservices
               </p>
 
               <p
                 className="hero-anim-4"
-                style={{ maxWidth: 560, marginTop: 20, color: theme.textMuted, lineHeight: 1.8, fontSize: 15 }}
+                style={{
+                  maxWidth: 560,
+                  marginTop: 20,
+                  color: theme.textMuted,
+                  lineHeight: 1.8,
+                  fontSize: 15,
+                }}
               >
                 Building production-grade backend systems for{" "}
-                <span style={{ color: theme.text, fontWeight: 500 }}>FinTech</span> and{" "}
-                <span style={{ color: theme.text, fontWeight: 500 }}>enterprise SaaS</span>. 2.5+
-                years delivering scalable microservices, Kafka-driven event pipelines, and secure
-                multi-tenant APIs from <span style={{ color: theme.text, fontWeight: 500 }}>Chennai</span>.
+                <span style={{ color: theme.text, fontWeight: 500 }}>
+                  FinTech
+                </span>{" "}
+                and{" "}
+                <span style={{ color: theme.text, fontWeight: 500 }}>
+                  enterprise SaaS
+                </span>
+                . 2.5+ years delivering scalable microservices, Kafka-driven
+                event pipelines, and secure multi-tenant APIs from{" "}
+                <span style={{ color: theme.text, fontWeight: 500 }}>
+                  Chennai
+                </span>
+                .
               </p>
             </div>
 
@@ -592,37 +690,92 @@ export default function Portfolio() {
               <div className="hero-image-container">
                 <img src="/hero-character.png" alt="Stalin Bhuvanendran" />
                 <svg
-                  style={{ position: "absolute", bottom: -2, left: 0, right: 0, width: "100%", height: 60 }}
-                  viewBox="0 0 1200 100" preserveAspectRatio="none"
+                  style={{
+                    position: "absolute",
+                    bottom: -2,
+                    left: 0,
+                    right: 0,
+                    width: "100%",
+                    height: 60,
+                  }}
+                  viewBox="0 0 1200 100"
+                  preserveAspectRatio="none"
                 >
                   <defs>
                     <linearGradient id="wg1" x1="0%" y1="0%" x2="0%" y2="100%">
-                      <stop offset="0%" stopColor={isDark ? "#060D1F" : "#F8FAFC"} stopOpacity="0.3" />
-                      <stop offset="100%" stopColor={isDark ? "#060D1F" : "#F8FAFC"} stopOpacity="0" />
+                      <stop
+                        offset="0%"
+                        stopColor={isDark ? "#060D1F" : "#F8FAFC"}
+                        stopOpacity="0.3"
+                      />
+                      <stop
+                        offset="100%"
+                        stopColor={isDark ? "#060D1F" : "#F8FAFC"}
+                        stopOpacity="0"
+                      />
                     </linearGradient>
                   </defs>
-                  <path d="M0,30 Q300,10 600,30 T1200,30 L1200,100 L0,100 Z" fill="url(#wg1)" />
+                  <path
+                    d="M0,30 Q300,10 600,30 T1200,30 L1200,100 L0,100 Z"
+                    fill="url(#wg1)"
+                  />
                 </svg>
               </div>
             </div>
           </div>
 
           {/* BUTTONS & STATS — full width below grid on mobile, they sit after image */}
-          <div className="hero-buttons-col hero-anim-5" style={{ display: "flex", gap: 12, marginTop: 32, flexWrap: "wrap" }}>
+          <div
+            className="hero-buttons-col hero-anim-5"
+            style={{
+              display: "flex",
+              gap: 12,
+              marginTop: 32,
+              flexWrap: "wrap",
+            }}
+          >
             <button className="contact-btn primary" onClick={copyEmail}>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-10 7L2 7" />
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+              >
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+                <path d="m22 7-10 7L2 7" />
               </svg>
               {copiedEmail ? "Email Copied!" : "stalinb1610@gmail.com"}
             </button>
-            <a href="https://github.com" target="_blank" rel="noreferrer" className="contact-btn secondary">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <a
+              href="https://github.com/Stalin-16"
+              target="_blank"
+              rel="noreferrer"
+              className="contact-btn secondary"
+            >
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
                 <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z" />
               </svg>
               GitHub
             </a>
-            <a href="https://linkedin.com" target="_blank" rel="noreferrer" className="contact-btn secondary">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <a
+              href="http://linkedin.com/in/stalinb"
+              target="_blank"
+              rel="noreferrer"
+              className="contact-btn secondary"
+            >
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
                 <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z" />
                 <circle cx="4" cy="4" r="2" />
               </svg>
@@ -630,11 +783,36 @@ export default function Portfolio() {
             </a>
           </div>
 
-          <div className="hero-stats-col hero-anim-5" style={{ display: "flex", gap: 32, marginTop: 40, flexWrap: "wrap" }}>
-            {[["2.5+", "Years Experience"], ["2", "Companies"], ["2", "Key Projects"]].map(([n, l]) => (
+          <div
+            className="hero-stats-col hero-anim-5"
+            style={{
+              display: "flex",
+              gap: 32,
+              marginTop: 40,
+              flexWrap: "wrap",
+            }}
+          >
+            {[
+              ["2.5+", "Years Experience"],
+              ["2", "Companies"],
+              ["2", "Key Projects"],
+            ].map(([n, l]) => (
               <div key={l}>
-                <div className="mono" style={{ fontSize: 28, fontWeight: 500, color: theme.accent }}>{n}</div>
-                <div style={{ fontSize: 12, color: theme.statsLabel, marginTop: 2 }}>{l}</div>
+                <div
+                  className="mono"
+                  style={{ fontSize: 28, fontWeight: 500, color: theme.accent }}
+                >
+                  {n}
+                </div>
+                <div
+                  style={{
+                    fontSize: 12,
+                    color: theme.statsLabel,
+                    marginTop: 2,
+                  }}
+                >
+                  {l}
+                </div>
               </div>
             ))}
           </div>
@@ -644,9 +822,21 @@ export default function Portfolio() {
       {/* SKILLS */}
       <section
         id="skills"
-        style={{ padding: "clamp(60px,8vw,100px) clamp(16px,4vw,24px)", position: "relative" }}
+        style={{
+          padding: "clamp(60px,8vw,100px) clamp(16px,4vw,24px)",
+          position: "relative",
+        }}
       >
-        <div className="glow-orb" style={{ width: 400, height: 400, background: theme.glow3, top: 0, left: "30%" }} />
+        <div
+          className="glow-orb"
+          style={{
+            width: 400,
+            height: 400,
+            background: theme.glow3,
+            top: 0,
+            left: "30%",
+          }}
+        />
         <div style={{ maxWidth: 1300, margin: "0 auto" }}>
           <AnimSection>
             <div className="section-label">Technical Arsenal</div>
@@ -657,29 +847,53 @@ export default function Portfolio() {
           </AnimSection>
 
           <AnimSection delay={100}>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 32 }}>
+            <div
+              style={{
+                display: "flex",
+                flexWrap: "wrap",
+                gap: 8,
+                marginTop: 32,
+              }}
+            >
               {Object.keys(SKILLS).map((cat) => (
-                <button key={cat} className={`cat-btn ${activeSkillCat === cat ? "active" : ""}`} onClick={() => setActiveSkillCat(cat)}>
+                <button
+                  key={cat}
+                  className={`cat-btn ${activeSkillCat === cat ? "active" : ""}`}
+                  onClick={() => setActiveSkillCat(cat)}
+                >
                   {cat}
                 </button>
               ))}
             </div>
             <div
               style={{
-                marginTop: 24, minHeight: 80, padding: "24px",
-                background: theme.skillBoxBg, borderRadius: 12,
+                marginTop: 24,
+                minHeight: 80,
+                padding: "24px",
+                background: theme.skillBoxBg,
+                borderRadius: 12,
                 border: `1px solid ${theme.skillBoxBorder}`,
                 boxShadow: isDark ? "none" : "0 1px 4px rgba(0,0,0,0.05)",
               }}
             >
               <div style={{ marginBottom: 10 }}>
-                <span style={{ fontSize: 11, color: theme.skillBoxLabel, fontFamily: "'IBM Plex Mono',monospace", textTransform: "uppercase", letterSpacing: "0.1em" }}>
+                <span
+                  style={{
+                    fontSize: 11,
+                    color: theme.skillBoxLabel,
+                    fontFamily: "'IBM Plex Mono',monospace",
+                    textTransform: "uppercase",
+                    letterSpacing: "0.1em",
+                  }}
+                >
                   {activeSkillCat}
                 </span>
               </div>
               <div>
                 {SKILLS[activeSkillCat].map((s) => (
-                  <span key={s} className="skill-tag">{s}</span>
+                  <span key={s} className="skill-tag">
+                    {s}
+                  </span>
                 ))}
               </div>
             </div>
@@ -688,7 +902,12 @@ export default function Portfolio() {
           <AnimSection delay={200}>
             <div
               className="stat-grid"
-              style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))", gap: 12, marginTop: 32 }}
+              style={{
+                display: "grid",
+                gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))",
+                gap: 12,
+                marginTop: 32,
+              }}
             >
               {[
                 { label: "Primary Language", value: "Java", icon: "☕" },
@@ -699,16 +918,37 @@ export default function Portfolio() {
                 <div
                   key={item.label}
                   style={{
-                    background: theme.statCardBg, border: `1px solid ${theme.statCardBorder}`,
-                    borderRadius: 12, padding: "20px",
+                    background: theme.statCardBg,
+                    border: `1px solid ${theme.statCardBorder}`,
+                    borderRadius: 12,
+                    padding: "20px",
                     boxShadow: isDark ? "none" : "0 1px 4px rgba(0,0,0,0.05)",
                   }}
                 >
-                  <div style={{ fontSize: 22, marginBottom: 8 }}>{item.icon}</div>
-                  <div style={{ fontSize: 11, color: theme.skillBoxLabel, fontFamily: "'IBM Plex Mono',monospace", textTransform: "uppercase", letterSpacing: "0.1em" }}>
+                  <div style={{ fontSize: 22, marginBottom: 8 }}>
+                    {item.icon}
+                  </div>
+                  <div
+                    style={{
+                      fontSize: 11,
+                      color: theme.skillBoxLabel,
+                      fontFamily: "'IBM Plex Mono',monospace",
+                      textTransform: "uppercase",
+                      letterSpacing: "0.1em",
+                    }}
+                  >
                     {item.label}
                   </div>
-                  <div style={{ fontSize: 16, fontWeight: 500, color: theme.text, marginTop: 4 }}>{item.value}</div>
+                  <div
+                    style={{
+                      fontSize: 16,
+                      fontWeight: 500,
+                      color: theme.text,
+                      marginTop: 4,
+                    }}
+                  >
+                    {item.value}
+                  </div>
                 </div>
               ))}
             </div>
@@ -719,7 +959,10 @@ export default function Portfolio() {
       {/* EXPERIENCE */}
       <section
         id="experience"
-        style={{ padding: "clamp(60px,8vw,100px) clamp(16px,4vw,24px)", background: theme.bgSubtle }}
+        style={{
+          padding: "clamp(60px,8vw,100px) clamp(16px,4vw,24px)",
+          background: theme.bgSubtle,
+        }}
       >
         <div style={{ maxWidth: 1300, margin: "0 auto" }}>
           <AnimSection>
@@ -727,31 +970,118 @@ export default function Portfolio() {
             <h2 className="section-title">Experience</h2>
           </AnimSection>
 
-          <div style={{ display: "flex", flexDirection: "column", gap: 20, marginTop: 48 }}>
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              gap: 20,
+              marginTop: 48,
+            }}
+          >
             {EXPERIENCES.map((exp, i) => (
               <AnimSection key={exp.company} delay={i * 120}>
                 <div className={`exp-card ${exp.type}`}>
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: 12 }}>
+                  <div
+                    style={{
+                      display: "flex",
+                      justifyContent: "space-between",
+                      alignItems: "flex-start",
+                      flexWrap: "wrap",
+                      gap: 12,
+                    }}
+                  >
                     <div>
-                      <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                        <h3 style={{ fontSize: 18, fontWeight: 500, color: theme.textHeading }}>{exp.role}</h3>
+                      <div
+                        style={{
+                          display: "flex",
+                          alignItems: "center",
+                          gap: 10,
+                        }}
+                      >
+                        <h3
+                          style={{
+                            fontSize: 18,
+                            fontWeight: 500,
+                            color: theme.textHeading,
+                          }}
+                        >
+                          {exp.role}
+                        </h3>
                         {exp.type === "current" && (
-                          <span style={{ fontSize: 10, padding: "2px 8px", borderRadius: 10, background: "rgba(34,211,238,0.12)", color: "#22D3EE", fontFamily: "'IBM Plex Mono',monospace", letterSpacing: "0.08em" }}>
+                          <span
+                            style={{
+                              fontSize: 10,
+                              padding: "2px 8px",
+                              borderRadius: 10,
+                              background: "rgba(34,211,238,0.12)",
+                              color: "#22D3EE",
+                              fontFamily: "'IBM Plex Mono',monospace",
+                              letterSpacing: "0.08em",
+                            }}
+                          >
                             CURRENT
                           </span>
                         )}
                       </div>
-                      <div style={{ color: theme.accent, fontSize: 14, fontWeight: 500, marginTop: 2 }}>{exp.company}</div>
+                      <div
+                        style={{
+                          color: theme.accent,
+                          fontSize: 14,
+                          fontWeight: 500,
+                          marginTop: 2,
+                        }}
+                      >
+                        {exp.company}
+                      </div>
                     </div>
                     <div style={{ textAlign: "right" }}>
-                      <div className="mono" style={{ fontSize: 12, color: theme.textLight }}>{exp.period}</div>
-                      <div style={{ fontSize: 12, color: theme.textFaint, marginTop: 2 }}>{exp.location}</div>
+                      <div
+                        className="mono"
+                        style={{ fontSize: 12, color: theme.textLight }}
+                      >
+                        {exp.period}
+                      </div>
+                      <div
+                        style={{
+                          fontSize: 12,
+                          color: theme.textFaint,
+                          marginTop: 2,
+                        }}
+                      >
+                        {exp.location}
+                      </div>
                     </div>
                   </div>
-                  <ul style={{ marginTop: 20, display: "flex", flexDirection: "column", gap: 10, paddingLeft: 0, listStyle: "none" }}>
+                  <ul
+                    style={{
+                      marginTop: 20,
+                      display: "flex",
+                      flexDirection: "column",
+                      gap: 10,
+                      paddingLeft: 0,
+                      listStyle: "none",
+                    }}
+                  >
                     {exp.points.map((p, j) => (
-                      <li key={j} style={{ display: "flex", gap: 12, fontSize: 14, color: theme.textMuted, lineHeight: 1.7 }}>
-                        <span style={{ color: theme.accentBold, marginTop: 2, flexShrink: 0 }}>▸</span>
+                      <li
+                        key={j}
+                        style={{
+                          display: "flex",
+                          gap: 12,
+                          fontSize: 14,
+                          color: theme.textMuted,
+                          lineHeight: 1.7,
+                        }}
+                      >
+                        <span
+                          style={{
+                            color: theme.accentBold,
+                            marginTop: 2,
+                            flexShrink: 0,
+                          }}
+                        >
+                          ▸
+                        </span>
                         <span>{p}</span>
                       </li>
                     ))}
@@ -764,27 +1094,48 @@ export default function Portfolio() {
           <AnimSection delay={200}>
             <div
               style={{
-                marginTop: 40, padding: "20px 28px",
-                background: theme.eduBg, border: `1px solid ${theme.eduBorder}`,
-                borderRadius: 12, display: "flex", alignItems: "center", gap: 20, flexWrap: "wrap",
+                marginTop: 40,
+                padding: "20px 28px",
+                background: theme.eduBg,
+                border: `1px solid ${theme.eduBorder}`,
+                borderRadius: 12,
+                display: "flex",
+                alignItems: "center",
+                gap: 20,
+                flexWrap: "wrap",
                 boxShadow: isDark ? "none" : "0 1px 4px rgba(0,0,0,0.05)",
               }}
             >
               <div
                 style={{
-                  width: 48, height: 48, borderRadius: "50%",
-                  background: theme.eduIconBg, border: `1px solid ${theme.eduIconBorder}`,
-                  display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0,
+                  width: 48,
+                  height: 48,
+                  borderRadius: "50%",
+                  background: theme.eduIconBg,
+                  border: `1px solid ${theme.eduIconBorder}`,
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  flexShrink: 0,
                 }}
               >
                 <span style={{ fontSize: 20 }}>🎓</span>
               </div>
               <div>
-                <div style={{ fontSize: 15, fontWeight: 500, color: theme.textHeading }}>
+                <div
+                  style={{
+                    fontSize: 15,
+                    fontWeight: 500,
+                    color: theme.textHeading,
+                  }}
+                >
                   Bachelor of Computer Applications (BCA)
                 </div>
-                <div style={{ fontSize: 13, color: theme.textLight, marginTop: 2 }}>
-                  KCS Kasi Nadar College of Arts & Science, Chennai · 2019–2022 · CGPA: 7.6
+                <div
+                  style={{ fontSize: 13, color: theme.textLight, marginTop: 2 }}
+                >
+                  KCS Kasi Nadar College of Arts & Science, Chennai · 2019–2022
+                  · CGPA: 7.6
                 </div>
               </div>
             </div>
@@ -793,7 +1144,10 @@ export default function Portfolio() {
       </section>
 
       {/* PROJECTS */}
-      <section id="projects" style={{ padding: "clamp(60px,8vw,100px) clamp(16px,4vw,24px)" }}>
+      <section
+        id="projects"
+        style={{ padding: "clamp(60px,8vw,100px) clamp(16px,4vw,24px)" }}
+      >
         <div style={{ maxWidth: 1300, margin: "0 auto" }}>
           <AnimSection>
             <div className="section-label">What I've Built</div>
@@ -804,56 +1158,136 @@ export default function Portfolio() {
           </AnimSection>
 
           <div
-            style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 24, marginTop: 48 }}
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
+              gap: 24,
+              marginTop: 48,
+            }}
           >
             {PROJECTS.map((p, i) => (
               <AnimSection key={p.title} delay={i * 150}>
                 <div className="project-card">
-                  <div style={{ padding: "28px 28px 20px", borderBottom: `1px solid ${theme.projectCardBorder}` }}>
-                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
+                  <div
+                    style={{
+                      padding: "28px 28px 20px",
+                      borderBottom: `1px solid ${theme.projectCardBorder}`,
+                    }}
+                  >
+                    <div
+                      style={{
+                        display: "flex",
+                        justifyContent: "space-between",
+                        alignItems: "flex-start",
+                      }}
+                    >
                       <div style={{ flex: 1, paddingRight: 12 }}>
                         <span
                           style={{
-                            fontSize: 11, padding: "3px 10px", borderRadius: 12,
-                            background: `${p.color}18`, color: p.color,
-                            fontFamily: "'IBM Plex Mono',monospace", border: `1px solid ${p.color}30`,
+                            fontSize: 11,
+                            padding: "3px 10px",
+                            borderRadius: 12,
+                            background: `${p.color}18`,
+                            color: p.color,
+                            fontFamily: "'IBM Plex Mono',monospace",
+                            border: `1px solid ${p.color}30`,
                           }}
                         >
                           {p.tag}
                         </span>
-                        <h3 style={{ fontSize: 17, fontWeight: 500, color: theme.textHeading, marginTop: 12, lineHeight: 1.3 }}>
+                        <h3
+                          style={{
+                            fontSize: 17,
+                            fontWeight: 500,
+                            color: theme.textHeading,
+                            marginTop: 12,
+                            lineHeight: 1.3,
+                          }}
+                        >
                           {p.title}
                         </h3>
-                        <div style={{ fontSize: 12, color: theme.textFaint, marginTop: 4 }}>{p.company}</div>
+                        <div
+                          style={{
+                            fontSize: 12,
+                            color: theme.textFaint,
+                            marginTop: 4,
+                          }}
+                        >
+                          {p.company}
+                        </div>
                       </div>
                       <div
                         style={{
-                          width: 40, height: 40, borderRadius: 10, flexShrink: 0,
-                          background: `${p.color}15`, border: `1px solid ${p.color}25`,
-                          display: "flex", alignItems: "center", justifyContent: "center",
+                          width: 40,
+                          height: 40,
+                          borderRadius: 10,
+                          flexShrink: 0,
+                          background: `${p.color}15`,
+                          border: `1px solid ${p.color}25`,
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
                         }}
                       >
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke={p.color} strokeWidth="2">
-                          <polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" />
+                        <svg
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke={p.color}
+                          strokeWidth="2"
+                        >
+                          <polyline points="16 18 22 12 16 6" />
+                          <polyline points="8 6 2 12 8 18" />
                         </svg>
                       </div>
                     </div>
-                    <p style={{ fontSize: 13, color: theme.textLight, marginTop: 14, lineHeight: 1.7 }}>
+                    <p
+                      style={{
+                        fontSize: 13,
+                        color: theme.textLight,
+                        marginTop: 14,
+                        lineHeight: 1.7,
+                      }}
+                    >
                       {p.description}
                     </p>
                   </div>
                   <div style={{ padding: "20px 28px" }}>
-                    <div style={{ fontSize: 11, color: theme.skillBoxLabel, fontFamily: "'IBM Plex Mono',monospace", textTransform: "uppercase", letterSpacing: "0.1em", marginBottom: 12 }}>
+                    <div
+                      style={{
+                        fontSize: 11,
+                        color: theme.skillBoxLabel,
+                        fontFamily: "'IBM Plex Mono',monospace",
+                        textTransform: "uppercase",
+                        letterSpacing: "0.1em",
+                        marginBottom: 12,
+                      }}
+                    >
                       Highlights
                     </div>
                     {p.highlights.map((h, j) => (
-                      <div key={j} style={{ display: "flex", gap: 10, marginBottom: 8, fontSize: 13, color: theme.textMuted, lineHeight: 1.6 }}>
+                      <div
+                        key={j}
+                        style={{
+                          display: "flex",
+                          gap: 10,
+                          marginBottom: 8,
+                          fontSize: 13,
+                          color: theme.textMuted,
+                          lineHeight: 1.6,
+                        }}
+                      >
                         <span style={{ color: p.color, flexShrink: 0 }}>✦</span>
                         <span>{h}</span>
                       </div>
                     ))}
                     <div style={{ marginTop: 20 }}>
-                      {p.stack.map((s) => <span key={s} className="stack-tag">{s}</span>)}
+                      {p.stack.map((s) => (
+                        <span key={s} className="stack-tag">
+                          {s}
+                        </span>
+                      ))}
                     </div>
                   </div>
                 </div>
@@ -872,25 +1306,78 @@ export default function Portfolio() {
         }}
       >
         <AnimSection>
-          <div className="mono" style={{ fontSize: 11, color: theme.connectLabel, letterSpacing: "0.15em", textTransform: "uppercase", marginBottom: 16 }}>
+          <div
+            className="mono"
+            style={{
+              fontSize: 11,
+              color: theme.connectLabel,
+              letterSpacing: "0.15em",
+              textTransform: "uppercase",
+              marginBottom: 16,
+            }}
+          >
             Let's Connect
           </div>
-          <h2 style={{ fontSize: "clamp(28px,4vw,48px)", fontWeight: 600, color: theme.connectHeading }}>
+          <h2
+            style={{
+              fontSize: "clamp(28px,4vw,48px)",
+              fontWeight: 600,
+              color: theme.connectHeading,
+            }}
+          >
             Open to New Roles
           </h2>
-          <p style={{ color: theme.connectBody, marginTop: 12, fontSize: 15, maxWidth: 460, margin: "12px auto 0" }}>
-            Looking for a backend engineering role at a product or FinTech company where I can own and scale real systems.
+          <p
+            style={{
+              color: theme.connectBody,
+              marginTop: 12,
+              fontSize: 15,
+              maxWidth: 460,
+              margin: "12px auto 0",
+            }}
+          >
+            Looking for a backend engineering role at a product or FinTech
+            company where I can own and scale real systems.
           </p>
-          <div style={{ display: "flex", justifyContent: "center", gap: 12, marginTop: 36, flexWrap: "wrap" }}>
-            <button className="contact-btn primary" onClick={copyEmail} style={{ fontSize: 15, padding: "14px 28px" }}>
-              {copiedEmail ? "✓ Copied to clipboard!" : "📧 stalinb1610@gmail.com"}
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "center",
+              gap: 12,
+              marginTop: 36,
+              flexWrap: "wrap",
+            }}
+          >
+            <button
+              className="contact-btn primary"
+              onClick={copyEmail}
+              style={{ fontSize: 15, padding: "14px 28px" }}
+            >
+              {copiedEmail
+                ? "✓ Copied to clipboard!"
+                : "📧 stalinb1610@gmail.com"}
             </button>
-            <a href="tel:+919688336110" className="contact-btn secondary" style={{ fontSize: 15, padding: "14px 28px" }}>
+            <a
+              href="tel:+919688336110"
+              className="contact-btn secondary"
+              style={{ fontSize: 15, padding: "14px 28px" }}
+            >
               📞 +91 96883 36110
             </a>
           </div>
-          <div style={{ marginTop: 16, fontSize: 13, color: theme.locationColor }}>Chennai / Bangalore</div>
-          <div style={{ marginTop: 60, fontSize: 12, color: theme.copyright, fontFamily: "'IBM Plex Mono',monospace" }}>
+          <div
+            style={{ marginTop: 16, fontSize: 13, color: theme.locationColor }}
+          >
+            Chennai / Bangalore
+          </div>
+          <div
+            style={{
+              marginTop: 60,
+              fontSize: 12,
+              color: theme.copyright,
+              fontFamily: "'IBM Plex Mono',monospace",
+            }}
+          >
             © 2025 Stalin Bhuvanendran · Backend Engineer
           </div>
         </AnimSection>
