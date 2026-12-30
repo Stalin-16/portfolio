@@ -1,16 +1,25 @@
-# React + Vite
+# Stalin Bhuvanendran — Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React 19 + Vite. No runtime dependencies beyond React; all motion is CSS + small hooks.
 
-Currently, two official plugins are available:
+```bash
+npm install
+npm run dev      # local dev server
+npm run build    # production build → dist/
+npm run lint
+```
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Where things live
 
-## React Compiler
+| Path | What |
+| --- | --- |
+| `src/data/content.js` | **All personal content** — profile, links, skills, experience, projects. Edit here. |
+| `src/index.css` | Design tokens (light/dark), type, reveal + button primitives |
+| `src/components/` | One component per section (`Hero`, `About`, `Skills`, `Experience`, `Projects`, `Contact`), plus `Nav`, `Intro`, `Ticker` |
+| `src/components/ui/` | Reusable bits: `Reveal`, `SplitText`, `SectionHead`, `Magnetic`, `Cursor`, icons |
+| `src/hooks/` | `useReveal` (shared IntersectionObserver), `useScrollProgress` (scroll → CSS var), `useTheme`, `useCopy`, `useClock` |
+| `src/styles/` | Per-section stylesheets |
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Design: *Paper & Signal* — bone paper, carbon ink, one rust-vermilion accent.
+Fonts: Big Shoulders (display), Newsreader (text), Martian Mono (meta).
+Reduced-motion users get no intro, no loops and instantly-settled reveals.
